@@ -126,7 +126,7 @@ const pill = (s, text, x, y, w, fill, color = K.navy, size = 12) => {
     });
     [['김동우', '업무용 메신저', '알림·앱 전환·소규모 사업자 운영 등 문제 후보 9개\n→ 웹사이트 빌더', K.white],
      ['송지율', 'AI 관련 뉴스', 'AI 성능 발표 해석·게임 개발 협업 등 문제 후보 9개\n→ 숏폼 제한', K.white],
-     ['최재민', '데이트코스 추천', '문제 후보 6: 광고·협찬 정보가 넘쳐 믿을 만한 추천을 찾기 피로함\n→ Pin it!', K.cream]]
+     ['최재민', '맛집 추천', '문제 후보 6: 광고·협찬 정보가 넘쳐 믿을 만한 추천을 찾기 피로함\n→ Pin it!', K.cream]]
       .forEach(([who, start, body, fill], i) => card(s, M + i * 4.17, 3.4, 3.95, 2.8, { tag: who + ' · 출발점', head: start, body, fill, headSize: 21, bodySize: 15 }));
   }
   {
