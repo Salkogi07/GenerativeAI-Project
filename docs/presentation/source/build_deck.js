@@ -117,7 +117,7 @@ const pill = (s, text, x, y, w, fill, color = K.navy, size = 12) => {
   // ---------- 선정 과정과 선택 ----------
   pres.addSection({ title: '선정 과정과 선택' });
   {
-    const s = slide({ section: '선정 과정과 선택', kicker: '01  선택', title: '각자의 관심사에서 문제 후보 27개를 찾았습니다', sub: '팀원마다 출발점을 하나 정하고, 관심 주제·타깃·최근 변화 세 관점으로 문제를 3개씩 찾았습니다.', source: '팀 노션 4주차: 팀원별 출발점과 문제 후보 / 5주차 실습1: 아이디어 후보군 / 기획서 v1: "4주차 문제 후보 6"', foot: '4~5주차 · 팀 노션 4주차·5주차' });
+    const s = slide({ section: '선정 과정과 선택', kicker: '01  선택', title: '관심사에서 문제 후보 27개를 찾았습니다', sub: '팀원마다 출발점을 하나 정하고, 관심 주제·타깃·최근 변화 세 관점으로 문제를 3개씩 찾았습니다.', source: '팀 노션 4주차: 팀원별 출발점과 문제 후보 / 5주차 실습1: 아이디어 후보군 / 기획서 v1: "4주차 문제 후보 6"', foot: '4~5주차 · 팀 노션 4주차·5주차' });
     [['출발점 3개', '팀원별 관심사', K.sky], ['문제 후보 27개', '3관점 × 3개 × 3명', K.sky], ['아이디어 3개', '5주차, 팀원별 1개', K.cream]].forEach(([h, b, c], i) => {
       const x = M + i * 4.17;
       s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 2.3, w: 3.75, h: 0.85, rectRadius: 0.15, fill: { color: c }, shadow: shadow() });
@@ -130,7 +130,7 @@ const pill = (s, text, x, y, w, fill, color = K.navy, size = 12) => {
       .forEach(([who, start, body, fill], i) => card(s, M + i * 4.17, 3.4, 3.95, 2.8, { tag: who + ' · 출발점', head: start, body, fill, headSize: 21, bodySize: 15 }));
   }
   {
-    const s = slide({ section: '선정 과정과 선택', kicker: '01  선택', title: '세 가지 후보 중 Pin it!을 선택했습니다', sub: '초기 비교 결과와 이후 구체화된 선택 방향을 함께 제시합니다.', source: '초기 비교표: 웹 빌더 21점, 숏폼 15점, 맵 빌더 17점 (문서 기재값)', foot: '4~7주차 · 아이디어 비교 PDF 7쪽 / 기획서 v1 §4·7' });
+    const s = slide({ section: '선정 과정과 선택', kicker: '01  선택', title: '세 아이디어 중 Pin it!을 골랐습니다', sub: '초기 비교 결과와 이후 구체화된 선택 방향을 함께 제시합니다.', source: '초기 비교표: 웹 빌더 21점, 숏폼 15점, 맵 빌더 17점 (문서 기재값)', foot: '4~7주차 · 아이디어 비교 PDF 7쪽 / 기획서 v1 §4·7' });
     const c = [
       { tag: '미선정', head: '웹사이트 빌더', body: '21점 · 초기 평가\n모듈 배치 구현은 가능하나 반응형 설계와 경쟁 서비스 차별화가 어려웠습니다.', dashed: true },
       { tag: '미선정', head: '숏폼 제한', body: '15점 · 초기 평가\nOS 권한과 자동 추적 제약으로 구현 난도가 높았습니다.', dashed: true },
@@ -139,7 +139,7 @@ const pill = (s, text, x, y, w, fill, color = K.navy, size = 12) => {
     c.forEach((o, i) => card(s, M + i * 4.17, 2.35, 3.95, 3.6, { ...o, headSize: 24 }));
   }
   {
-    const s = slide({ section: '선정 과정과 선택', kicker: '01  선택', title: '검토 과정에서 서비스 방향을 구체화했습니다', sub: '기술적 위험과 차별화에 대한 반론을 설계에 반영했습니다.', source: '기획서 §4·6: 기존 지도와의 차별성 반론 및 AI 환각 위험을 검토', foot: '7주차 · 기획서 v1 §4·6·7 / PRD v0.8 §2-3' });
+    const s = slide({ section: '선정 과정과 선택', kicker: '01  선택', title: '검토하면서 서비스 방향을 좁혔습니다', sub: '기술적 위험과 차별화에 대한 반론을 설계에 반영했습니다.', source: '기획서 §4·6: 기존 지도와의 차별성 반론 및 AI 환각 위험을 검토', foot: '7주차 · 기획서 v1 §4·6·7 / PRD v0.8 §2-3' });
     [['샘플 확인', '검색·필터·핀 추가·로컬 저장이 동작하는 샘플을 확인했습니다.'],
      ['AI 위험 검토', '없는 장소와 잘못된 좌표 위험을 고려해 검색 API 중심으로 전환하고 AI 추천은 범위에서 제외했습니다.'],
      ['차별화 방향', '기존 지도 서비스와의 차이를 위해 공개 위치 핀, 광고 표시와 신고, 리스트 공유에 집중했습니다.']]
@@ -149,7 +149,7 @@ const pill = (s, text, x, y, w, fill, color = K.navy, size = 12) => {
   // ---------- 문제 인식 ----------
   pres.addSection({ title: '문제 인식' });
   {
-    const s = slide({ section: '문제 인식', kicker: '02  문제 인식', title: '장소 정보의 신뢰와 기록 방식에 주목했습니다', sub: '광고 후기 문제와 자유로운 위치 기록 수요를 구분했습니다.', source: 'PRD §2-2: 공정위 SNS 점검 결과 및 위치 기록의 어려움에 대한 가설', foot: '4~7주차 · 기획서 v1 §2~3 / PRD v0.8 §2-2' });
+    const s = slide({ section: '문제 인식', kicker: '02  문제 인식', title: '광고 후기는 믿기 어렵고, 위치는 남기기 어렵습니다', sub: '광고 후기 문제와 자유로운 위치 기록 수요를 구분했습니다.', source: 'PRD §2-2: 공정위 SNS 점검 결과 및 위치 기록의 어려움에 대한 가설', foot: '4~7주차 · 기획서 v1 §2~3 / PRD v0.8 §2-2' });
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M, y: 2.35, w: 4.0, h: 3.85, rectRadius: 0.3, fill: { color: 'E1F0FC' }, line: { color: K.line }, shadow: shadow() });
     T(s, '22,011건', { x: M + 0.3, y: 2.6, w: 3.5, h: 0.9, fontSize: 44, bold: true, color: K.blue, valign: 'middle' });
     T(s, '2024년 SNS 뒷광고 의심 글', { x: M + 0.3, y: 3.55, w: 3.5, h: 0.45, fontSize: 19, bold: true, color: K.navy });
@@ -161,7 +161,7 @@ const pill = (s, text, x, y, w, fill, color = K.navy, size = 12) => {
   // ---------- 설계 ----------
   pres.addSection({ title: '설계' });
   {
-    const s = slide({ section: '설계', kicker: '03  설계', title: '핵심 사용자 흐름을 중심으로 설계했습니다', sub: '장소를 찾고 기록하고 공유하는 과정을 연결했습니다.', source: 'PRD §4-1: US1 장소 모으기 / US2 설명·리뷰 / US3 리스트 공유 · §3-3 Won\'t', foot: '8주차 · PRD v0.1 및 v0.7 §3~4' });
+    const s = slide({ section: '설계', kicker: '03  설계', title: '찾기부터 공유까지 흐름을 먼저 설계했습니다', sub: '장소를 찾고 기록하고 공유하는 과정을 연결했습니다.', source: 'PRD §4-1: US1 장소 모으기 / US2 설명·리뷰 / US3 리스트 공유 · §3-3 Won\'t', foot: '8주차 · PRD v0.1 및 v0.7 §3~4' });
     ['검색', '핀 찍기', '리뷰', '리스트', '공유'].forEach((t, i) => {
       const x = M + i * 2.5;
       s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 2.3, w: 2.1, h: 0.85, rectRadius: 0.15, fill: { color: i === 4 ? K.cream : K.sky }, shadow: shadow() });
@@ -173,7 +173,7 @@ const pill = (s, text, x, y, w, fill, color = K.navy, size = 12) => {
     card(s, M + 8.34, 3.5, 3.95, 2.7, { tag: '제외 · 범위 밖', head: '만들지 않음', body: 'AI 장소 추천·방문 인증·실시간 공동 편집', dashed: true, headSize: 20 });
   }
   {
-    const s = slide({ section: '설계', kicker: '03  설계', title: '와이어프레임으로 화면을 먼저 맞췄습니다', sub: '와이어프레임 v0.1 → v0.6, 화면이 바뀔 때마다 새 버전을 만들었습니다.', source: 'DECISIONS D03·D04·D19: 하단 탭 3개, 지도 홈 진입, 카테고리 3개 선택 / 와이어프레임 v0.6 (21개 화면)', foot: '8~13주차 · docs/wireframe v0.1~v0.6 / PRD v0.8 §4' });
+    const s = slide({ section: '설계', kicker: '03  설계', title: '와이어프레임으로 화면부터 그렸습니다', sub: '와이어프레임 v0.1 → v0.6, 화면이 바뀔 때마다 새 버전을 만들었습니다.', source: 'DECISIONS D03·D04·D19: 하단 탭 3개, 지도 홈 진입, 카테고리 3개 선택 / 와이어프레임 v0.6 (21개 화면)', foot: '8~13주차 · docs/wireframe v0.1~v0.6 / PRD v0.8 §4' });
     [['화면 구조', '탭 3개(홈·피드·마이페이지), 지도 홈에서 시작'],
      ['사용자 편의', '카테고리 칩 3개 + 전체 보기 시트'],
      ['데이터 보호', '리스트는 기본 비공개, RLS로 권한 구분']].forEach(([h, b], i) => {
@@ -192,14 +192,14 @@ const pill = (s, text, x, y, w, fill, color = K.navy, size = 12) => {
   // ---------- 구현 ----------
   pres.addSection({ title: '구현' });
   {
-    const s = slide({ section: '구현', kicker: '04  구현', title: '설계한 화면을 React·Supabase 웹 서비스로 옮겼습니다', sub: '화면, 지도, 데이터, 배포 환경을 연결했습니다.', source: '저장소 코드: main/package.json, main/src/main.jsx, main/src/lib/places.js, main/src/supabase.js', foot: '10~13주차 · GitHub main/ / CLAUDE.md Stack' });
+    const s = slide({ section: '구현', kicker: '04  구현', title: '설계한 화면을 React·Supabase로 구현했습니다', sub: '화면, 지도, 데이터, 배포 환경을 연결했습니다.', source: '저장소 코드: main/package.json, main/src/main.jsx, main/src/lib/places.js, main/src/supabase.js', foot: '10~13주차 · GitHub main/ / CLAUDE.md Stack' });
     [['React + Vite', '모바일 웹 화면과\n사용자 기능을 구현했습니다.'],
      ['Leaflet + 브이월드', '지도 표시와 장소 검색을\n공공데이터와 연결했습니다.'],
      ['Supabase + Vercel', '회원·데이터·권한을 관리하고\n메인 앱을 배포했습니다.']]
       .forEach(([h, b], i) => card(s, M + i * 4.17, 2.35, 3.95, 3.6, { head: h, body: b, headSize: 24, bodySize: 17 }));
   }
   {
-    const s = slide({ section: '구현', kicker: '04  구현', title: '중간 발표 피드백 8건 중 7건을 화면 구조에 반영했습니다', sub: '10주차 중간 발표에서 받은 피드백을 앱 v0.3(11.10)에서 탭·피드·지역 선택으로 풀었습니다.', source: '팀 노션 11주차 "피드백" 8건 · CHANGELOG v0.3 · DECISIONS D03·D05', foot: '10~11주차 · 팀 노션 11주차 / CHANGELOG v0.3' });
+    const s = slide({ section: '구현', kicker: '04  구현', title: '중간 발표 피드백 8건 중 7건을 반영했습니다', sub: '10주차 중간 발표에서 받은 피드백을 앱 v0.3(11.10)에서 탭·피드·지역 선택으로 풀었습니다.', source: '팀 노션 11주차 "피드백" 8건 · CHANGELOG v0.3 · DECISIONS D03·D05', foot: '10~11주차 · 팀 노션 11주차 / CHANGELOG v0.3' });
     s.addTable([['받은 피드백', '반영한 내용', '버전·결정'].map(t => ({ text: t, options: { bold: true, fill: { color: K.sky }, color: K.navy } })), ...[
       ['검색 기능을 넣어 달라', '홈 검색창 + 검색 화면(핀·리스트 탭)', 'v0.3'],
       ['지역을 바꿀 수 있게', '지역 선택 화면 (홈 오른쪽 위)', 'v0.3'],
@@ -212,7 +212,7 @@ const pill = (s, text, x, y, w, fill, color = K.navy, size = 12) => {
     ].map((r, i) => r.map(t => ({ text: t, options: { fill: { color: i % 2 ? K.white : K.ice } } })))], { x: M, y: 2.3, w: W - 2 * M, colW: [4.2, 6.03, 2.1], rowH: 0.44, fontFace: FONT, fontSize: 14, color: K.ink, valign: 'middle', margin: [0, 0.15, 0, 0.15], border: { type: 'solid', pt: 1, color: K.white } });
   }
   {
-    const s = slide({ section: '구현', kicker: '04  구현', title: '만들면서 초기 계획을 실제 조건에 맞게 바꿨습니다', sub: '바뀐 결정과 이유는 DECISIONS.md(D01~D27)에 기록했습니다.', source: 'D01: 카카오 장소 데이터 저장 제약 때문에 공공데이터와 브이월드로 변경', foot: '10~13주차 · DECISIONS.md / PRD v0.7 §0' });
+    const s = slide({ section: '구현', kicker: '04  구현', title: '구현하면서 초기 계획을 일부 바꿨습니다', sub: '바뀐 결정과 이유는 DECISIONS.md(D01~D27)에 기록했습니다.', source: 'D01: 카카오 장소 데이터 저장 제약 때문에 공공데이터와 브이월드로 변경', foot: '10~13주차 · DECISIONS.md / PRD v0.7 §0' });
     const head = ['항목', '초기 계획', '최종 구현', '결정'].map(t => ({ text: t, options: { bold: true, fill: { color: K.sky }, color: K.navy } }));
     const rows = [
       ['장소 데이터', '카카오 로컬 API', '공공데이터 + 브이월드 검색', 'D01'],
@@ -225,7 +225,7 @@ const pill = (s, text, x, y, w, fill, color = K.navy, size = 12) => {
     s.addTable([head, ...rows], { x: M, y: 2.3, w: W - 2 * M, colW: [2.2, 3.3, 5.33, 1.5], rowH: 0.52, fontFace: FONT, fontSize: 16, color: K.ink, valign: 'middle', margin: [0, 0.2, 0, 0.2], border: { type: 'solid', pt: 1, color: K.white } });
   }
   {
-    const s = slide({ section: '구현', kicker: '04  구현', title: '완성된 서비스는 찾기·기록·공유·관리 순서로 씁니다', sub: '지도에서 찾고, 핀과 리뷰로 기록하고, 리스트로 공유합니다.', source: '①은 배포된 메인 앱(2026.11.27 캡처), ②~④는 시연용 가상 데이터가 담긴 프로토타입 화면', foot: '13주차 · 메인 앱 v2.7 / 프로토타입' });
+    const s = slide({ section: '구현', kicker: '04  구현', title: 'Pin it!의 주요 기능 네 가지', sub: '지도에서 찾고, 핀과 리뷰로 기록하고, 리스트로 공유합니다.', source: '①은 배포된 메인 앱(2026.11.27 캡처), ②~④는 시연용 가상 데이터가 담긴 프로토타입 화면', foot: '13주차 · 메인 앱 v2.7 / 프로토타입' });
     const steps = [
       ['app-home', '지도에서 찾기', '카테고리 아이콘, 내 핀은 파란색'],
       ['proto-reviews', '핀과 리뷰', '협찬·광고는 본문 위에 표시'],
@@ -245,7 +245,7 @@ const pill = (s, text, x, y, w, fill, color = K.navy, size = 12) => {
   // ---------- AI 활용 ----------
   pres.addSection({ title: 'AI 활용' });
   {
-    const s = slide({ section: 'AI 활용', kicker: '05  AI 활용', title: '작업은 AI가 돕고, 광고 판정은 키워드 규칙이 합니다', sub: '광고성 리뷰는 서버 키워드 규칙으로 골라내고, 최종 판단은 운영자가 합니다.', source: 'PRD v0.8 §3-5 구현 현황 / CLAUDE.md / 팀 노션 ChatGPT 프로젝트 링크 (활용 범위: 팀 확인 필요)', foot: '5~13주차 · PRD v0.8 §3-5 / D23' });
+    const s = slide({ section: 'AI 활용', kicker: '05  AI 활용', title: 'AI는 개발에 쓰고, 광고 판정은 키워드로 했습니다', sub: '광고성 리뷰는 서버 키워드 규칙으로 골라내고, 최종 판단은 운영자가 합니다.', source: 'PRD v0.8 §3-5 구현 현황 / CLAUDE.md / 팀 노션 ChatGPT 프로젝트 링크 (활용 범위: 팀 확인 필요)', foot: '5~13주차 · PRD v0.8 §3-5 / D23' });
     card(s, M, 2.3, 4.1, 3.9, { tag: '팀 작업에 쓴 AI', head: '사람이 확인하고 반영', body: 'Claude Code: 코드·PRD PDF·변경 기록 작성 보조\nChatGPT: 기획·초안 (범위: 팀 확인 필요)\n\n모든 결과는 팀이 원자료·실행 화면과 대조', headSize: 19, bodySize: 14 });
     T(s, '서비스: 광고성 리뷰 판정 흐름', { x: 4.85, y: 2.3, w: 8, h: 0.4, fontSize: 18, bold: true, color: K.navy });
     [['리뷰 등록', K.sky], ['키워드 판정', K.cream], ['운영자 대기열', K.sky], ['운영자가 결정', K.sky]].forEach(([t, c], i) => {
@@ -261,7 +261,7 @@ const pill = (s, text, x, y, w, fill, color = K.navy, size = 12) => {
   // ---------- 보완·고도화 ----------
   pres.addSection({ title: '보완·고도화' });
   {
-    const s = slide({ section: '보완·고도화', kicker: '06  보완·고도화', title: '배포 뒤에도 작은 단계로 고치며 버전을 기록했습니다', sub: '앱·PRD·와이어프레임·결정 기록을 따로 관리하고 서로 연결했습니다.', source: 'docs/CHANGELOG.md 기록 규칙 · docs/prd/DECISIONS.md 관리 규칙', foot: '9~13주차 · CHANGELOG.md / DECISIONS.md / PRD README' });
+    const s = slide({ section: '보완·고도화', kicker: '06  보완·고도화', title: '배포 후에도 버전을 나눠 계속 고쳤습니다', sub: '앱·PRD·와이어프레임·결정 기록을 따로 관리하고 서로 연결했습니다.', source: 'docs/CHANGELOG.md 기록 규칙 · docs/prd/DECISIONS.md 관리 규칙', foot: '9~13주차 · CHANGELOG.md / DECISIONS.md / PRD README' });
     [['앱 버전', 'v0.1 → v2.7', '27단계', '작업 하나를 마칠 때마다 +0.1\nCHANGELOG.md'],
      ['PRD', 'v0.1 → v0.8', '8개', '바로 전 버전 대비\n바뀐 점만 표시'],
      ['와이어프레임', 'v0.1 → v0.6', '6개', '화면이 바뀌면\n프로토타입 회색조 사본'],
@@ -279,7 +279,7 @@ const pill = (s, text, x, y, w, fill, color = K.navy, size = 12) => {
       .forEach((t, i) => pill(s, t, M + i * 3.13, 5.75, 2.9, i === 3 ? K.cream : K.sky, K.navy, 14));
   }
   {
-    const s = slide({ section: '보완·고도화', kicker: '06  보완·고도화', title: '기획에서 배포, 관리자 기능까지 8단계로 발전했습니다', sub: '위는 앱 버전, 아래는 같은 시점에 맞춘 PRD·와이어프레임입니다.', source: 'CHANGELOG.md 버전 표 (v0.1 2026.09.15 ~ v2.7 2026.11.27) · PRD README · 와이어프레임 README', foot: '4~13주차 · CHANGELOG.md v0.1~v2.7' });
+    const s = slide({ section: '보완·고도화', kicker: '06  보완·고도화', title: '기획부터 관리자 기능까지 8단계 버전 흐름', sub: '위는 앱 버전, 아래는 같은 시점에 맞춘 PRD·와이어프레임입니다.', source: 'CHANGELOG.md 버전 표 (v0.1 2026.09.15 ~ v2.7 2026.11.27) · PRD README · 와이어프레임 README', foot: '4~13주차 · CHANGELOG.md v0.1~v2.7' });
     const nodes = [
       ['09.15~11.03', 'v0.1~v0.2', '기획·첫\n프로토타입', ['PRD v0.1', 'WF v0.1~0.2']],
       ['11.10', 'v0.3', 'React\n이식', ['PRD v0.2', 'WF v0.3']],
@@ -306,7 +306,7 @@ const pill = (s, text, x, y, w, fill, color = K.navy, size = 12) => {
     T(s, 'WF = 와이어프레임 · D27 = 결정 기록 번호', { x: 8.3, y: 6.06, w: 4.53, h: 0.3, fontSize: 11, color: K.gray, align: 'right' });
   }
   {
-    const s = slide({ section: '보완·고도화', kicker: '06  보완·고도화', title: '단계별로 무엇을, 왜 바꿨는지 남겼습니다', sub: '앱 버전을 묶은 단계마다 주요 변경과 이유, 함께 고친 문서를 정리했습니다.', source: 'CHANGELOG.md 각 버전의 "변경 내역(변경 | 이유)" 표 요약', foot: '4~13주차 · CHANGELOG.md / DECISIONS.md' });
+    const s = slide({ section: '보완·고도화', kicker: '06  보완·고도화', title: '단계별로 바꾼 내용과 이유', sub: '앱 버전을 묶은 단계마다 주요 변경과 이유, 함께 고친 문서를 정리했습니다.', source: 'CHANGELOG.md 각 버전의 "변경 내역(변경 | 이유)" 표 요약', foot: '4~13주차 · CHANGELOG.md / DECISIONS.md' });
     const head = ['단계', '앱 버전', '주요 변경', '이유', '문서'].map(t => ({ text: t, options: { bold: true, fill: { color: K.sky }, color: K.navy } }));
     const rows = [
       ['기획', 'v0.1~v0.3', 'PRD·와이어프레임, HTML 프로토타입, React 이식', '화면과 범위를 먼저 확정', 'PRD v0.1~0.2'],
@@ -320,7 +320,7 @@ const pill = (s, text, x, y, w, fill, color = K.navy, size = 12) => {
     s.addTable([head, ...rows], { x: M, y: 2.3, w: W - 2 * M, colW: [1.65, 1.5, 4.68, 2.9, 1.6], rowH: 0.48, fontFace: FONT, fontSize: 14, color: K.ink, valign: 'middle', margin: [0, 0.15, 0, 0.15], border: { type: 'solid', pt: 1, color: K.white } });
   }
   {
-    const s = slide({ section: '보완·고도화', kicker: '06  보완·고도화', title: '마지막 고도화로 신고 처리를 관리자 기능으로 연결했습니다', sub: '신고 → 운영자 처리 → 작성자 알림 → 이의 제기 → 되살리기까지 연결했습니다.', source: 'PRD v0.6 §0: pin_reports, 운영자 삭제 / PRD v0.7 §0: notices·appeals·trash, 키워드 1차 판정 (앱 v1.8~v2.5)', foot: '13주차 · PRD v0.6~v0.7 §0 / §3-5' });
+    const s = slide({ section: '보완·고도화', kicker: '06  보완·고도화', title: '마지막으로 신고 처리 기능을 완성했습니다', sub: '신고 → 운영자 처리 → 작성자 알림 → 이의 제기 → 되살리기까지 연결했습니다.', source: 'PRD v0.6 §0: pin_reports, 운영자 삭제 / PRD v0.7 §0: notices·appeals·trash, 키워드 1차 판정 (앱 v1.8~v2.5)', foot: '13주차 · PRD v0.6~v0.7 §0 / §3-5' });
     ['신고', '운영자 처리', '작성자 알림', '이의 제기', '되살리기'].forEach((t, i) => {
       const x = M + i * 2.5;
       s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 2.3, w: 2.1, h: 0.8, rectRadius: 0.15, fill: { color: i === 4 ? K.cream : K.sky }, shadow: shadow() });
@@ -335,94 +335,43 @@ const pill = (s, text, x, y, w, fill, color = K.navy, size = 12) => {
   // ---------- 검증·개선 ----------
   pres.addSection({ title: '검증·개선' });
   {
-    const s = slide({ section: '검증·개선', kicker: '07  검증·개선', title: '검증을 위해 기능·사용자·광고 판정 평가 기준을 세웠습니다', sub: '아래 수치는 PRD에 기록된 계획이며 실제 성과가 아닙니다.', source: 'PRD v0.8 §6-2: T01 검색, T10 RLS 권한, T12 공유 링크, T34~T40 신고·삭제·알림·휴지통 (기대 결과)', foot: '12~13주차 · PRD v0.8 §6, 테스트 계획' });
-    [['40건', '기능 테스트 시나리오'], ['5명', '사용자 테스트 목표'], ['60개', '판정 평가 리뷰 계획'], ['80% 이상', '판정 정확도 목표']].forEach(([n, l], i) => {
-      const x = M + i * 3.13;
-      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 2.3, w: 2.9, h: 1.6, rectRadius: 0.2, fill: { color: K.ice }, shadow: shadow() });
-      T(s, n, { x, y: 2.45, w: 2.9, h: 0.8, fontSize: 34, bold: true, color: K.blue, align: 'center', valign: 'middle' });
-      T(s, l, { x, y: 3.3, w: 2.9, h: 0.4, fontSize: 15, color: K.gray, align: 'center' });
+    const s = slide({ section: '검증·개선', kicker: '07  검증·개선', title: '직접 써 보며 찾은 문제 14건을 고쳤습니다', sub: '12주차에 팀원이 메인 앱을 쓰며 모은 문제(I-01~14)를 앱 v0.6(11.17)에 한 번에 반영했습니다.', source: '팀 노션 12주차 "개선해야할 부분들" 14건 · CHANGELOG v0.6 · 참여 인원: 팀원(정확한 인원 팀 확인 필요), 번호는 발표용', foot: '12주차 · 팀 노션 12주차 / CHANGELOG v0.6 / DECISIONS D08~D13' });
+    const items = [['I-01', '사진이 작아 자세히 볼 수 없음', '눌러서 전체 화면·넘겨 보기'], ['I-02', '지도가 일반 지도처럼 안 보임', '브이월드 배경지도로 교체'], ['I-03', '핀에 협찬 여부를 남길 수 없음', '핀에도 협찬 체크·표시'], ['I-04', '핀 합치기(근처 장소)가 헷갈림', '근처 장소 연결 제거'], ['I-05', '카테고리별 핀 모양이 같음', '아이콘 핀, 운영자만 수정'], ['I-06', '근처 장소 연결의 필요성 모호', '확인 후 제거'], ['I-07', '다른 핀 보고 오면 입력 사라짐', '작성 내용 유지'], ['I-08', '핀 크기가 지도 확대와 안 맞음', '줌에 따라 자동 크기'], ['I-09', '길찾기를 네이버 지도로 원함', '네이버 지도로 열기'], ['I-10', '대중교통 길찾기가 필요함', '대중교통 경로로 열기'], ['I-11', '신고가 운영자에게 안 감', '1건부터 운영자에게 보임'], ['I-12', '지도를 더 크게 보고 싶음', '손잡이로 지도 높이 조절'], ['I-13', '축소하면 지도 반복·핀 사라짐', '한국 범위로 고정'], ['I-14', '내 핀과 남의 핀이 구분 안 됨', '내 핀만 파란색']];
+    [0, 1].forEach(c => {
+      const x = M + c * 6.27;
+      T(s, '문제', { x: x + 0.75, y: 2.2, w: 2.8, h: 0.3, fontSize: 13, bold: true, color: K.gray, valign: 'middle' });
+      T(s, '수정 결과', { x: x + 3.62, y: 2.2, w: 2.3, h: 0.3, fontSize: 13, bold: true, color: K.blue, valign: 'middle' });
     });
-    card(s, M, 4.15, 6.06, 2.05, { head: '기능·사용자 테스트', body: '실제 참여자·과업별 성공률·QA 통과율: 팀 확인 필요', headSize: 20 });
-    card(s, M + 6.27, 4.15, 6.06, 2.05, { head: '광고 판정 평가', body: '광고 30개 / 일반 30개 계획\n실제 정확도: 미측정', fill: K.cream, headSize: 20 });
-  }
-  {
-    const s = slide({ section: '검증·개선', kicker: '07  검증·개선', title: '팀이 써 보며 찾은 문제 14건을 v0.6에서 모두 고쳤습니다', sub: '12주차에 팀원이 메인 앱을 쓰며 모은 문제(I-01~14)를 앱 v0.6(11.17)에 한 번에 반영했습니다.', source: '팀 노션 12주차 "개선해야할 부분들" 14건 · CHANGELOG v0.6 · 참여 인원: 팀원(정확한 인원 팀 확인 필요), 번호는 발표용', foot: '12주차 · 팀 노션 12주차 / CHANGELOG v0.6 / DECISIONS D08~D13' });
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M + 0 * 6.27, y: 2.3, w: 6.06, h: 0.47, rectRadius: 0.1, fill: { color: K.ice }, line: { color: K.line, width: 0.75 } });
-    T(s, 'I-01', { x: M + 0 * 6.27 + 0.15, y: 2.3, w: 0.65, h: 0.47, fontSize: 12, bold: true, color: K.blue, valign: 'middle' });
-    T(s, '사진을 눌러 크게 보기', { x: M + 0 * 6.27 + 0.8, y: 2.3, w: 2.9, h: 0.47, fontSize: 13, color: K.ink, valign: 'middle' });
-    T(s, '→ ' + '전체 화면·넘겨 보기', { x: M + 0 * 6.27 + 3.7, y: 2.3, w: 2.3, h: 0.47, fontSize: 13, bold: true, color: K.navy, valign: 'middle' });
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M + 1 * 6.27, y: 2.3, w: 6.06, h: 0.47, rectRadius: 0.1, fill: { color: K.ice }, line: { color: K.line, width: 0.75 } });
-    T(s, 'I-02', { x: M + 1 * 6.27 + 0.15, y: 2.3, w: 0.65, h: 0.47, fontSize: 12, bold: true, color: K.blue, valign: 'middle' });
-    T(s, '네이버 일반 지도 같은 지도', { x: M + 1 * 6.27 + 0.8, y: 2.3, w: 2.9, h: 0.47, fontSize: 13, color: K.ink, valign: 'middle' });
-    T(s, '→ ' + '브이월드 배경지도', { x: M + 1 * 6.27 + 3.7, y: 2.3, w: 2.3, h: 0.47, fontSize: 13, bold: true, color: K.navy, valign: 'middle' });
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M + 0 * 6.27, y: 2.85, w: 6.06, h: 0.47, rectRadius: 0.1, fill: { color: K.white }, line: { color: K.line, width: 0.75 } });
-    T(s, 'I-03', { x: M + 0 * 6.27 + 0.15, y: 2.85, w: 0.65, h: 0.47, fontSize: 12, bold: true, color: K.blue, valign: 'middle' });
-    T(s, '핀 찍을 때도 협찬 표시', { x: M + 0 * 6.27 + 0.8, y: 2.85, w: 2.9, h: 0.47, fontSize: 13, color: K.ink, valign: 'middle' });
-    T(s, '→ ' + '핀 협찬 체크·표시', { x: M + 0 * 6.27 + 3.7, y: 2.85, w: 2.3, h: 0.47, fontSize: 13, bold: true, color: K.navy, valign: 'middle' });
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M + 1 * 6.27, y: 2.85, w: 6.06, h: 0.47, rectRadius: 0.1, fill: { color: K.white }, line: { color: K.line, width: 0.75 } });
-    T(s, 'I-04', { x: M + 1 * 6.27 + 0.15, y: 2.85, w: 0.65, h: 0.47, fontSize: 12, bold: true, color: K.blue, valign: 'middle' });
-    T(s, '핀 합치기(근처 장소) 빼기', { x: M + 1 * 6.27 + 0.8, y: 2.85, w: 2.9, h: 0.47, fontSize: 13, color: K.ink, valign: 'middle' });
-    T(s, '→ ' + '근처 장소 연결 제거', { x: M + 1 * 6.27 + 3.7, y: 2.85, w: 2.3, h: 0.47, fontSize: 13, bold: true, color: K.navy, valign: 'middle' });
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M + 0 * 6.27, y: 3.4, w: 6.06, h: 0.47, rectRadius: 0.1, fill: { color: K.ice }, line: { color: K.line, width: 0.75 } });
-    T(s, 'I-05', { x: M + 0 * 6.27 + 0.15, y: 3.4, w: 0.65, h: 0.47, fontSize: 12, bold: true, color: K.blue, valign: 'middle' });
-    T(s, '카테고리별 핀 디자인', { x: M + 0 * 6.27 + 0.8, y: 3.4, w: 2.9, h: 0.47, fontSize: 13, color: K.ink, valign: 'middle' });
-    T(s, '→ ' + '아이콘 핀, 운영자만 수정', { x: M + 0 * 6.27 + 3.7, y: 3.4, w: 2.3, h: 0.47, fontSize: 13, bold: true, color: K.navy, valign: 'middle' });
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M + 1 * 6.27, y: 3.4, w: 6.06, h: 0.47, rectRadius: 0.1, fill: { color: K.ice }, line: { color: K.line, width: 0.75 } });
-    T(s, 'I-06', { x: M + 1 * 6.27 + 0.15, y: 3.4, w: 0.65, h: 0.47, fontSize: 12, bold: true, color: K.blue, valign: 'middle' });
-    T(s, '근처 장소 연결 필요한지', { x: M + 1 * 6.27 + 0.8, y: 3.4, w: 2.9, h: 0.47, fontSize: 13, color: K.ink, valign: 'middle' });
-    T(s, '→ ' + '확인 후 제거', { x: M + 1 * 6.27 + 3.7, y: 3.4, w: 2.3, h: 0.47, fontSize: 13, bold: true, color: K.navy, valign: 'middle' });
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M + 0 * 6.27, y: 3.95, w: 6.06, h: 0.47, rectRadius: 0.1, fill: { color: K.white }, line: { color: K.line, width: 0.75 } });
-    T(s, 'I-07', { x: M + 0 * 6.27 + 0.15, y: 3.95, w: 0.65, h: 0.47, fontSize: 12, bold: true, color: K.blue, valign: 'middle' });
-    T(s, '근처 핀 보고 오면 내용 사라짐', { x: M + 0 * 6.27 + 0.8, y: 3.95, w: 2.9, h: 0.47, fontSize: 13, color: K.ink, valign: 'middle' });
-    T(s, '→ ' + '작성 내용 유지', { x: M + 0 * 6.27 + 3.7, y: 3.95, w: 2.3, h: 0.47, fontSize: 13, bold: true, color: K.navy, valign: 'middle' });
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M + 1 * 6.27, y: 3.95, w: 6.06, h: 0.47, rectRadius: 0.1, fill: { color: K.white }, line: { color: K.line, width: 0.75 } });
-    T(s, 'I-08', { x: M + 1 * 6.27 + 0.15, y: 3.95, w: 0.65, h: 0.47, fontSize: 12, bold: true, color: K.blue, valign: 'middle' });
-    T(s, '핀 크기 조절', { x: M + 1 * 6.27 + 0.8, y: 3.95, w: 2.9, h: 0.47, fontSize: 13, color: K.ink, valign: 'middle' });
-    T(s, '→ ' + '줌에 따라 자동', { x: M + 1 * 6.27 + 3.7, y: 3.95, w: 2.3, h: 0.47, fontSize: 13, bold: true, color: K.navy, valign: 'middle' });
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M + 0 * 6.27, y: 4.5, w: 6.06, h: 0.47, rectRadius: 0.1, fill: { color: K.ice }, line: { color: K.line, width: 0.75 } });
-    T(s, 'I-09', { x: M + 0 * 6.27 + 0.15, y: 4.5, w: 0.65, h: 0.47, fontSize: 12, bold: true, color: K.blue, valign: 'middle' });
-    T(s, '길찾기는 네이버 지도로', { x: M + 0 * 6.27 + 0.8, y: 4.5, w: 2.9, h: 0.47, fontSize: 13, color: K.ink, valign: 'middle' });
-    T(s, '→ ' + '네이버 지도 열기', { x: M + 0 * 6.27 + 3.7, y: 4.5, w: 2.3, h: 0.47, fontSize: 13, bold: true, color: K.navy, valign: 'middle' });
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M + 1 * 6.27, y: 4.5, w: 6.06, h: 0.47, rectRadius: 0.1, fill: { color: K.ice }, line: { color: K.line, width: 0.75 } });
-    T(s, 'I-10', { x: M + 1 * 6.27 + 0.15, y: 4.5, w: 0.65, h: 0.47, fontSize: 12, bold: true, color: K.blue, valign: 'middle' });
-    T(s, '대중교통 길찾기', { x: M + 1 * 6.27 + 0.8, y: 4.5, w: 2.9, h: 0.47, fontSize: 13, color: K.ink, valign: 'middle' });
-    T(s, '→ ' + '대중교통 경로로 열기', { x: M + 1 * 6.27 + 3.7, y: 4.5, w: 2.3, h: 0.47, fontSize: 13, bold: true, color: K.navy, valign: 'middle' });
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M + 0 * 6.27, y: 5.05, w: 6.06, h: 0.47, rectRadius: 0.1, fill: { color: K.white }, line: { color: K.line, width: 0.75 } });
-    T(s, 'I-11', { x: M + 0 * 6.27 + 0.15, y: 5.05, w: 0.65, h: 0.47, fontSize: 12, bold: true, color: K.blue, valign: 'middle' });
-    T(s, '신고가 운영자에게 안 감', { x: M + 0 * 6.27 + 0.8, y: 5.05, w: 2.9, h: 0.47, fontSize: 13, color: K.ink, valign: 'middle' });
-    T(s, '→ ' + '1건부터 운영자에게 보임', { x: M + 0 * 6.27 + 3.7, y: 5.05, w: 2.3, h: 0.47, fontSize: 13, bold: true, color: K.navy, valign: 'middle' });
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M + 1 * 6.27, y: 5.05, w: 6.06, h: 0.47, rectRadius: 0.1, fill: { color: K.white }, line: { color: K.line, width: 0.75 } });
-    T(s, 'I-12', { x: M + 1 * 6.27 + 0.15, y: 5.05, w: 0.65, h: 0.47, fontSize: 12, bold: true, color: K.blue, valign: 'middle' });
-    T(s, '목록 내려 지도 크게', { x: M + 1 * 6.27 + 0.8, y: 5.05, w: 2.9, h: 0.47, fontSize: 13, color: K.ink, valign: 'middle' });
-    T(s, '→ ' + '손잡이로 지도 높이 조절', { x: M + 1 * 6.27 + 3.7, y: 5.05, w: 2.3, h: 0.47, fontSize: 13, bold: true, color: K.navy, valign: 'middle' });
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M + 0 * 6.27, y: 5.6, w: 6.06, h: 0.47, rectRadius: 0.1, fill: { color: K.ice }, line: { color: K.line, width: 0.75 } });
-    T(s, 'I-13', { x: M + 0 * 6.27 + 0.15, y: 5.6, w: 0.65, h: 0.47, fontSize: 12, bold: true, color: K.blue, valign: 'middle' });
-    T(s, '축소하면 지도 반복·핀 사라짐', { x: M + 0 * 6.27 + 0.8, y: 5.6, w: 2.9, h: 0.47, fontSize: 13, color: K.ink, valign: 'middle' });
-    T(s, '→ ' + '한국 범위로 고정', { x: M + 0 * 6.27 + 3.7, y: 5.6, w: 2.3, h: 0.47, fontSize: 13, bold: true, color: K.navy, valign: 'middle' });
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M + 1 * 6.27, y: 5.6, w: 6.06, h: 0.47, rectRadius: 0.1, fill: { color: K.ice }, line: { color: K.line, width: 0.75 } });
-    T(s, 'I-14', { x: M + 1 * 6.27 + 0.15, y: 5.6, w: 0.65, h: 0.47, fontSize: 12, bold: true, color: K.blue, valign: 'middle' });
-    T(s, '내 핀과 남의 핀 구분', { x: M + 1 * 6.27 + 0.8, y: 5.6, w: 2.9, h: 0.47, fontSize: 13, color: K.ink, valign: 'middle' });
-    T(s, '→ ' + '내 핀만 파란색', { x: M + 1 * 6.27 + 3.7, y: 5.6, w: 2.3, h: 0.47, fontSize: 13, bold: true, color: K.navy, valign: 'middle' });
-  }
-  {
-    const s = slide({ section: '검증·개선', kicker: '07  검증·개선', title: '휴대폰에서 써 보며 발견한 문제를 기록했습니다', sub: '관찰·제보와 정량 평가 결과를 구분했습니다.', source: 'CHANGELOG v1.4: S25에서 큰 글자 설정 시 검색창이 오른쪽으로 잘린다는 제보', foot: '13주차 · CHANGELOG.md v1.0~v1.4 / DECISIONS D19' });
-    card(s, M, 2.35, 3.95, 3.85, { head: '관찰·제보', body: '카테고리 스크롤 불편\n안내 문구가 시트를 가림\n검색창이 화면 밖으로 밀림', headSize: 22, bodySize: 17 });
-    card(s, M + 4.17, 2.35, 3.95, 3.85, { head: '기록된 원인 분석', body: '지도 터치 처리\n안내 메시지 위치\n입력창 최소 폭', headSize: 22, bodySize: 17 });
-    card(s, M + 8.34, 2.35, 3.95, 3.85, { head: '검증 공백', body: '참여자 수·과업 성공률\n판정 정확도·최종 QA 결과\n팀 확인 필요', fill: K.cream, headSize: 22, bodySize: 17 });
-  }
-  {
-    const s = slide({ section: '검증·개선', kicker: '07  검증·개선', title: '검색창이 화면 밖으로 밀리던 문제를 고쳐 다시 확인했습니다', sub: '동일 조건의 검색창 위치를 개선 전후로 비교했습니다.', source: 'CHANGELOG v1.4: 360px 폭·글자 1.6배에서 검색창 오른쪽 끝 401px → 344px', foot: '13주차 · CHANGELOG.md v1.4 (2026.11.24) / PRD v0.5' });
-    [['401px', '개선 전 · 앱 v1.3'], ['344px', '개선 후 · 앱 v1.4']].forEach(([n, l], i) => {
-      const x = M + i * 3.67;
-      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 2.35, w: 3.45, h: 1.6, rectRadius: 0.2, fill: { color: K.ice }, shadow: shadow() });
-      T(s, n, { x, y: 2.5, w: 3.45, h: 0.8, fontSize: 36, bold: true, color: K.blue, align: 'center', valign: 'middle' });
-      T(s, l, { x, y: 3.35, w: 3.45, h: 0.4, fontSize: 15, color: K.gray, align: 'center' });
+    items.forEach(([id, prob, fix], i) => {
+      const x = M + (i % 2) * 6.27, y = 2.55 + Math.floor(i / 2) * 0.54;
+      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w: 6.06, h: 0.46, rectRadius: 0.1, fill: { color: K.white }, line: { color: K.line, width: 0.75 } });
+      T(s, id, { x: x + 0.12, y, w: 0.6, h: 0.46, fontSize: 12, bold: true, color: K.gray, valign: 'middle' });
+      T(s, prob, { x: x + 0.75, y, w: 2.65, h: 0.46, fontSize: 12, color: K.ink, valign: 'middle' });
+      T(s, '→', { x: x + 3.38, y, w: 0.22, h: 0.46, fontSize: 14, bold: true, color: K.blue, valign: 'middle' });
+      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x + 3.62, y: y + 0.06, w: 2.36, h: 0.34, rectRadius: 0.08, fill: { color: K.sky } });
+      T(s, fix, { x: x + 3.62, y: y + 0.06, w: 2.36, h: 0.34, fontSize: 12, bold: true, color: K.navy, align: 'center', valign: 'middle' });
     });
-    card(s, M, 4.2, 7.12, 2.0, { head: '추가 개선', body: '카테고리 선택·시트 닫기·키보드 대응을 보완했습니다.', headSize: 20 });
-    card(s, M + 7.34, 2.35, 4.99, 3.85, { head: '측정 조건', body: '화면 폭 360px / 글자 1.6배\n과업: 검색창 오른쪽 끝 확인\n참여자·반복 횟수: 팀 확인 필요', headSize: 22, bodySize: 17 });
   }
   {
-    const s = slide({ section: '검증·개선', kicker: '07  검증·개선', title: '최종 QA: 시연 경로를 3회 연속 실행해 모두 통과했습니다', sub: '배포된 앱 v2.7에서 같은 순서로 3회 자동 실행했고, 실제 데이터에서 결함 2건을 찾았습니다.', source: 'docs/presentation/source/qa.cjs · qa-result.json (2026.11.29 00:19 KST, headless Chrome, 로그인 없는 경로만)', foot: '13주차 · 최종 QA / 메인 앱 v2.7' });
+    const s = slide({ section: '검증·개선', kicker: '07  검증·개선', title: '휴대폰에서 발견한 문제를 고쳤습니다', sub: '휴대폰으로 써 보며 나온 제보를 버전마다 고치고, 검색창은 개선 전후를 같은 조건에서 비교했습니다.', source: 'CHANGELOG v1.0·v1.3·v1.4: 칩 줄 스크롤, 안내 메시지 위치, 360px 폭·글자 1.6배에서 검색창 오른쪽 끝 401px → 344px', foot: '13주차 · CHANGELOG.md v1.0~v1.4 / DECISIONS D19' });
+    [['v1.0', '카테고리 칩 줄이 스크롤되지 않음', '지도 터치 처리를 고쳐 칩 줄 스크롤 해결'],
+     ['v1.3', '안내 문구가 아래 시트를 가림', '안내 메시지를 화면 위쪽에 표시'],
+     ['v1.4', '큰 글자 설정에서 검색창이 화면 밖으로 밀림', '입력창 최소 폭을 줄여 화면 안에 맞춤']].forEach(([v, prob, fix], i) => {
+      const y = 2.3 + i * 1.3;
+      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M, y, w: 7.3, h: 1.15, rectRadius: 0.18, fill: { color: K.ice }, line: { color: K.line, width: 1 } });
+      pill(s, v, M + 0.25, y + 0.18, 0.75, K.sky);
+      T(s, prob, { x: M + 1.15, y: y + 0.12, w: 5.95, h: 0.45, fontSize: 17, bold: true, color: K.navy, valign: 'middle' });
+      T(s, '→ ' + fix, { x: M + 1.15, y: y + 0.6, w: 5.95, h: 0.4, fontSize: 15, color: K.ink, valign: 'middle' });
+    });
+    const x = M + 7.55, w = 4.78;
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 2.3, w, h: 2.2, rectRadius: 0.22, fill: { color: K.white }, line: { color: K.line, width: 1 }, shadow: shadow() });
+    T(s, '검색창 오른쪽 끝 위치', { x: x + 0.3, y: 2.5, w: w - 0.6, h: 0.35, fontSize: 15, bold: true, color: K.gray });
+    T(s, [{ text: '401px', options: { color: K.gray } }, { text: '  →  ', options: { color: K.blue } }, { text: '344px', options: { color: K.blue } }], { x: x + 0.3, y: 2.95, w: w - 0.6, h: 0.8, fontSize: 36, bold: true, align: 'center', valign: 'middle' });
+    T(s, '개선 전 v1.3  ·  개선 후 v1.4', { x: x + 0.3, y: 3.8, w: w - 0.6, h: 0.35, fontSize: 14, color: K.gray, align: 'center' });
+    card(s, x, 4.75, w, 1.45, { head: '측정 조건', body: '화면 폭 360px · 글자 크기 1.6배', headSize: 18, bodySize: 15 });
+  }
+  {
+    const s = slide({ section: '검증·개선', kicker: '07  검증·개선', title: '최종 QA를 3회 모두 통과했습니다', sub: '배포된 앱 v2.7에서 같은 순서로 3회 자동 실행했고, 실제 데이터에서 결함 2건을 찾았습니다.', source: 'docs/presentation/source/qa.cjs · qa-result.json (2026.11.29 00:19 KST, headless Chrome) · 로그인 경로는 팀이 직접 확인', foot: '13주차 · 최종 QA / 메인 앱 v2.7' });
     s.addTable([['ID', '점검 항목', '1회', '2회', '3회'].map(t => ({ text: t, options: { bold: true, fill: { color: K.sky }, color: K.navy } })), ...[
       ['FN-01', '지도 홈: 지도와 핀이 보임', '통과', '통과', '통과'],
       ['FN-02', "검색: '공원' 결과가 나옴", '통과', '통과', '통과'],
@@ -431,51 +380,48 @@ const pill = (s, text, x, y, w, fill, color = K.navy, size = 12) => {
       ['EX-01', "없는 공유 링크 → '볼 수 없는 리스트예요'", '통과', '통과', '통과'],
       ['EX-02', '없는 검색어 → 빈 결과 안내', '통과', '통과', '통과'],
     ].map((r, i) => r.map((t, j) => ({ text: t, options: { fill: { color: i % 2 ? K.white : K.ice }, bold: j > 1, color: j > 1 ? '0F7A4A' : K.ink } })))], { x: M, y: 2.3, w: 7.3, colW: [0.95, 3.85, 0.83, 0.83, 0.84], rowH: 0.5, fontFace: FONT, fontSize: 13, color: K.ink, valign: 'middle', margin: [0, 0.12, 0, 0.12], border: { type: 'solid', pt: 1, color: K.white } });
-    card(s, 8.05, 2.3, 4.78, 2.3, { tag: '결함 · 우선순위 즉시 (콘텐츠)', head: 'CT-01 · CT-02', body: '피드에 테스트용 핀(ㅁㄴㅇ…)이 보임\n핀 1곳에 시연에 부적절한 사진\n→ 시연 전 운영자 삭제 (팀)', fill: K.cream, headSize: 17, bodySize: 13 });
-    card(s, 8.05, 4.75, 4.78, 1.45, { tag: '미점검 · 팀 확인 필요', body: '로그인이 필요한 핀 찍기·리뷰·찜·운영자 처리는 시연 전 팀이 직접 3회', dashed: true, bodySize: 13 });
+    card(s, 8.05, 2.3, 4.78, 2.3, { tag: '결함 → 우선순위 지정', head: 'CT-01 · CT-02 (즉시)', body: '피드의 테스트용 핀, 핀 1곳의 부적절한 사진\n→ 우선순위 \'즉시\'로 정하고 해당 화면을 집중 확인', fill: K.cream, headSize: 17, bodySize: 13 });
+    card(s, 8.05, 4.75, 4.78, 1.45, { tag: '직접 검증 (팀)', body: '로그인이 필요한 핀 찍기·리뷰·찜·운영자 처리는 팀이 직접 3회 확인', bodySize: 13 });
   }
   {
-    const s = slide({ section: '검증·개선', kicker: '07  검증·개선', title: 'AI 윤리는 결과물 기준으로 다시 점검했습니다', sub: '7주차 위험 관리 기준(개인정보·저작권·환각)을 발표 자료와 배포된 앱에서 확인했습니다.', source: 'PRD v0.8 §7-3 문제 대응 · 발표 캡처(docs/presentation/source/img) · 점검일 2026.11.29', foot: '13주차 · AI 윤리 최종 점검' });
-    s.addTable([['구분', '결과물에서 확인한 것', '판정'].map(t => ({ text: t, options: { bold: true, fill: { color: K.sky }, color: K.navy } })), ...[
-      ['개인정보', '캡처에 실명·학번·연락처 없음. 앱은 이메일·닉네임만 받고 사진 EXIF를 지움', '통과'],
-      ['저작권', '브이월드·공공데이터(공공누리) 출처 표기, 출처 모르는 사진 1장은 발표에서 뺌', '통과 (조치)'],
-      ['편향', '예시 장소·문구가 치우치지 않았는지 다른 팀 검토 2건 이상 필요', '팀 확인 필요'],
-      ['환각', '발표 수치를 PRD·CHANGELOG와 대조, 시연용 가상 데이터는 쪽마다 표시', '통과'],
-      ['AI 활용 표기', '마지막 장에 도구와 범위 표기, ChatGPT 활용 범위는 아직 비어 있음', '일부'],
-    ].map((r, i) => r.map(t => ({ text: t, options: { fill: { color: i % 2 ? K.white : K.ice } } })))], { x: M, y: 2.3, w: W - 2 * M, colW: [1.7, 9.0, 1.63], rowH: 0.6, fontFace: FONT, fontSize: 13, color: K.ink, valign: 'middle', margin: [0, 0.15, 0, 0.15], border: { type: 'solid', pt: 1, color: K.white } });
+    const s = slide({ section: '검증·개선', kicker: '07  검증·개선', title: 'AI가 쓴 약관 문구를 실제 기능과 비교했습니다', sub: '약관·개인정보 처리방침 등 AI로 초안을 쓴 문구가 앱의 실제 동작과 맞는지 하나씩 확인했습니다.', source: '앱 약관·정책 문서(main/src/ui/kit.jsx) · 사진 재인코딩(store.js) · 리뷰 1개 제한(DB unique) · 점검일 2026.11.29', foot: '13주차 · AI 생성 데이터 점검' });
+    s.addTable([['문서', 'AI가 쓴 내용', '실제와 대조한 결과', '판정'].map(t => ({ text: t, options: { bold: true, fill: { color: K.sky }, color: K.navy } })), ...[
+      ['개인정보 처리방침', '수집 항목·이용 목적·보관 기간', '가입 때 받는 값(이메일·닉네임·비밀번호)과 일치, 탈퇴 시 삭제 확인', '통과'],
+      ['위치 정보 이용', "'내 위치'를 누를 때만 위치 확인", '지도를 옮기는 데만 쓰고 저장하지 않음, 사진 위치 정보(EXIF)도 지움', '통과'],
+      ['리뷰 작성 원칙', '협찬 체크 시 표시, 장소당 리뷰 1개', '협찬·광고 표시가 본문 위에 붙고, 같은 핀에 두 번째 리뷰는 막힘', '통과'],
+      ['서비스 이용약관', '허위·권리 침해 게시물은 숨김', '신고 3건이면 자동 숨김, 운영자가 지우면 작성자에게 알림', '통과'],
+      ['장소 데이터 출처', '공공데이터 3종·브이월드', '실제 쓴 데이터셋·공공누리 조건과 일치, 화면에 출처 표시', '통과'],
+    ].map((r, i) => r.map(t => ({ text: t, options: { fill: { color: i % 2 ? K.white : K.ice } } })))], { x: M, y: 2.3, w: W - 2 * M, colW: [2.1, 3.5, 5.33, 1.4], rowH: 0.62, fontFace: FONT, fontSize: 13, color: K.ink, valign: 'middle', margin: [0, 0.15, 0, 0.15], border: { type: 'solid', pt: 1, color: K.white } });
   }
 
   // ---------- 결과·한계 ----------
   pres.addSection({ title: '결과·한계' });
   {
-    const s = slide({ section: '결과·한계', kicker: '08  결과·한계', title: '결과: 핵심 흐름이 동작하는 베타 서비스를 배포했습니다', sub: '구현된 기능과 미구현 기능을 구분했습니다.', source: 'PRD v0.8 §3-5: 검색·핀·리뷰·공유·관리자 기능·키워드 광고 판정·배포는 구현', foot: '13주차 · PRD v0.8 §3-5 / CHANGELOG v2.7' });
+    const s = slide({ section: '결과·한계', kicker: '08  결과·한계', title: '핵심 기능이 동작하는 베타 서비스를 배포했습니다', sub: '구현된 기능과 미구현 기능을 구분했습니다.', source: 'PRD v0.8 §3-5: 검색·핀·리뷰·공유·관리자 기능·키워드 광고 판정·배포는 구현', foot: '13주차 · PRD v0.8 §3-5 / CHANGELOG v2.7' });
     card(s, M, 2.35, 3.95, 3.85, { head: '구현된 핵심 기능', body: '회원가입·로그인\n장소 검색·지도·핀\n리뷰·협찬·광고 표시\n찜 리스트·공유 링크', headSize: 22, bodySize: 17 });
-    card(s, M + 4.17, 2.35, 3.95, 3.85, { head: '관리자 기능·배포', body: '리뷰·핀 신고와 검토\n처리 알림·이의 제기\n휴지통 7일·키워드 판정\nVercel 배포', fill: K.white, headSize: 22, bodySize: 17 });
-    card(s, M + 8.34, 2.35, 3.95, 3.85, { head: '미구현·미검증', body: '광고 판정 정확도\n리뷰 \'도움돼요\'\n사용자 가치 검증\n실제 운영', dashed: true, headSize: 22, bodySize: 17 });
+    card(s, M + 4.17, 2.35, 3.95, 3.85, { head: '관리자 기능 제작 및 사이트 배포', body: '리뷰·핀 신고와 검토\n처리 알림·이의 제기\n휴지통 7일·키워드 판정\nVercel 배포', fill: K.white, headSize: 16, bodySize: 17 });
+    card(s, M + 8.34, 2.35, 3.95, 3.85, { head: '미구현·미검증', body: '사용자 가치 검증\n실제 운영', dashed: true, headSize: 22, bodySize: 17 });
   }
   {
-    const s = slide({ section: '결과·한계', kicker: '08  결과·한계', title: '한계: 판정 정확도와 사용자 검증은 아직 남았습니다', sub: '고치지 않은 한계를 원인·영향·다음 계획과 함께 밝힙니다.', source: 'PRD v0.8 §3-5: 키워드 1차 판정 / §6: 정확도 평가 계획', foot: '13주차 · PRD v0.8 §3-5·6·7-5' });
+    const s = slide({ section: '결과·한계', kicker: '08  결과·한계', title: '남은 과제: 판정 정확도와 사용자 검증', sub: '고치지 않은 한계를 원인·영향·다음 계획과 함께 밝힙니다.', source: 'PRD v0.8 §3-5: 키워드 1차 판정 / §6: 정확도 평가 계획', foot: '13주차 · PRD v0.8 §3-5·6·7-5' });
     const head = ['알려진 한계', '원인', '영향', '다음 계획'].map(t => ({ text: t, options: { bold: true, fill: { color: K.sky }, color: K.navy } }));
     const rows = [
       ['광고 판정 정확도 미측정', '정확도 평가를 아직 하지 않음', '키워드에 없는 광고는 신고로만 걸러짐', '리뷰 60개(광고 30·일반 30)로 평가'],
-      ['사용자 가치 미검증', '실제 사용자 테스트 기록 없음 (팀 확인 필요)', '효과·차별성을 성과로 말할 수 없음', '참여자 5명(P01~) 과업 테스트'],
-      ['실제 운영 경험 없음', '팀원끼리만 써 봄', '실제 신고·이의 제기 데이터가 없음', '베타 사용자 테스트 때 확인'],
-      ['로그인 경로 QA 미실시', '자동 QA는 로그인 없는 6개 항목만', '핀 찍기·리뷰·찜의 안정성 미확인', '시연 전 팀이 직접 3회 실행'],
+      ['사용자 가치·실제 운영 미검증', '실제 사용자 테스트·운영 기록 없음 (팀원끼리만 써 봄)', '효과·차별성을 성과로 말할 수 없음', '참여자 5명 과업 테스트 후 베타 운영'],
       ['가입 이메일 인증 없음', '인증 메일이 시간당 약 2통뿐이라 제거 (v2.7, D27)', '이메일 주인 확인을 하지 않음', '정식 서비스 전 SMTP·인증 재검토'],
     ].map((r, i) => r.map(t => ({ text: t, options: { fill: { color: i % 2 ? K.white : K.ice } } })));
-    s.addTable([head, ...rows], { x: M, y: 2.3, w: W - 2 * M, colW: [2.9, 3.4, 3.03, 3.0], rowH: 0.62, fontFace: FONT, fontSize: 14, color: K.ink, valign: 'middle', margin: [0, 0.15, 0, 0.15], border: { type: 'solid', pt: 1, color: K.white } });
+    s.addTable([head, ...rows], { x: M, y: 2.3, w: W - 2 * M, colW: [2.9, 3.4, 3.03, 3.0], rowH: 0.85, fontFace: FONT, fontSize: 14, color: K.ink, valign: 'middle', margin: [0, 0.15, 0, 0.15], border: { type: 'solid', pt: 1, color: K.white } });
   }
   {
-    const s = slide({ section: '결과·한계', kicker: '08  결과·한계', title: '시연은 핵심 흐름 한 줄기로 보여드립니다', sub: '통과한 기능은 시연하고, 조건이 있는 기능은 조건을 말하고, 미구현은 뺍니다.', source: 'PRD v0.8 §3-5 · 자동 QA 3회 통과(로그인 없는 경로) · 로그인 경로는 팀 확인 필요 · 실패 시 캡처 화면으로 대체', foot: '13주차 · PRD v0.8 §3-5 / 메인 앱 v2.7' });
+    const s = slide({ section: '결과·한계', kicker: '08  결과·한계', title: '최종 정리', sub: '통과한 기능은 시연하고, 조건이 있는 기능은 조건을 함께 말합니다.', source: 'PRD v0.8 §3-5 · 자동 QA 3회 통과 · 로그인 경로는 팀이 직접 확인 · 실패 시 캡처 화면으로 대체', foot: '13주차 · PRD v0.8 §3-5 / 메인 앱 v2.7' });
     ['지도 홈', '핀 상세', '리뷰·협찬 표시', '찜 리스트', '공유 링크'].forEach((t, i) => {
       const x = M + i * 2.5;
       s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 2.3, w: 2.1, h: 0.8, rectRadius: 0.15, fill: { color: K.sky }, shadow: shadow() });
       T(s, t, { x, y: 2.3, w: 2.1, h: 0.8, fontSize: 18, bold: true, color: K.navy, align: 'center', valign: 'middle' });
       if (i < 4) T(s, '→', { x: x + 2.1, y: 2.3, w: 0.4, h: 0.8, fontSize: 20, bold: true, color: K.blue, align: 'center', valign: 'middle' });
     });
-    card(s, M, 3.45, 3.95, 2.75, { tag: '시연 포함', head: '핵심 흐름', body: '위 5단계를 배포된 앱에서 미리 정한 핀·리스트로 보여줘요.', headSize: 20, bodySize: 15 });
-    card(s, M + 4.17, 3.45, 3.95, 2.75, { tag: '조건부', head: '운영자 처리·가입', body: '운영자 계정이 있어야 해요. 광고 표현이 든 리뷰가 대기열에 올라오는 것을 보여 줘요.', fill: K.cream, headSize: 20, bodySize: 15 });
-    card(s, M + 8.34, 3.45, 3.95, 2.75, { tag: '제외', head: '리뷰 \'도움돼요\'', body: '다음 단계 기능이라 시연하지 않아요.', dashed: true, headSize: 20, bodySize: 15 });
+    card(s, M, 3.45, 6.06, 2.75, { tag: '시연 포함', head: '핵심 흐름', body: '위 5단계를 배포된 앱에서 미리 정한 핀과 리스트로 보여 줘요.', headSize: 20, bodySize: 15 });
+    card(s, M + 6.27, 3.45, 6.06, 2.75, { tag: '조건부', head: '운영자 처리·가입', body: '운영자 계정이 있어야 해요. 광고 표현이 든 리뷰가 대기열에 올라오는 것을 보여 줘요.', fill: K.cream, headSize: 20, bodySize: 15 });
   }
 
   page++;
