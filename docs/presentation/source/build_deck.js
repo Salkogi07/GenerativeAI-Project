@@ -242,20 +242,34 @@ const pill = (s, text, x, y, w, fill, color = K.navy, size = 12) => {
     });
   }
 
+  {
+    const s = slide({ section: '구현', kicker: '04  구현', title: '광고성 리뷰는 키워드로 먼저 골라냅니다', sub: '광고 표현이 든 리뷰를 서버가 운영자 대기열에 올리고, 최종 판단은 운영자가 합니다.', source: 'PRD v0.8 §3-5 구현 현황 · CHANGELOG v2.1 키워드 1차 판정 · 제품 규칙: 판정 결과는 운영자만 봄', foot: '11~13주차 · PRD v0.8 §3-5 / CHANGELOG v2.1' });
+    const fw = (W - 2 * M - 3 * 0.45) / 4;
+    [['리뷰 등록', K.sky], ['키워드 판정', K.cream], ['운영자 대기열', K.sky], ['운영자가 결정', K.sky]].forEach(([t, c], i) => {
+      const x = M + i * (fw + 0.45);
+      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 2.3, w: fw, h: 0.8, rectRadius: 0.15, fill: { color: c }, shadow: shadow() });
+      T(s, t, { x, y: 2.3, w: fw, h: 0.8, fontSize: 18, bold: true, color: K.navy, align: 'center', valign: 'middle' });
+      if (i < 3) T(s, '→', { x: x + fw, y: 2.3, w: 0.45, h: 0.8, fontSize: 20, bold: true, color: K.blue, align: 'center', valign: 'middle' });
+    });
+    card(s, M, 3.4, 6.06, 2.8, { tag: '구현 (앱 v2.1~)', head: '키워드 1차 판정 (서버 규칙)', body: '협찬·할인 쿠폰 같은 광고 표현이 있으면 운영자 대기열에 올려요.\n판정 정확도는 아직 측정하지 않았어요.', fill: K.cream, headSize: 20, bodySize: 15 });
+    card(s, M + 6.27, 3.4, 6.06, 2.8, { tag: '판정 결과는 운영자만', head: '사용자에게는 숨김', body: '의심 여부와 이유는 운영자만 봐요.\n잘못된 판정이 낙인이 되지 않게 사람이 최종 결정해요.', fill: K.white, headSize: 20, bodySize: 15 });
+  }
   // ---------- AI 활용 ----------
   pres.addSection({ title: 'AI 활용' });
   {
-    const s = slide({ section: 'AI 활용', kicker: '05  AI 활용', title: 'AI는 개발에 쓰고, 광고 판정은 키워드로 했습니다', sub: '광고성 리뷰는 서버 키워드 규칙으로 골라내고, 최종 판단은 운영자가 합니다.', source: 'PRD v0.8 §3-5 구현 현황 / CLAUDE.md / 팀 노션 ChatGPT 프로젝트 링크 (활용 범위: 팀 확인 필요)', foot: '5~13주차 · PRD v0.8 §3-5 / D23' });
-    card(s, M, 2.3, 4.1, 3.9, { tag: '팀 작업에 쓴 AI', head: '사람이 확인하고 반영', body: 'Claude Code: 코드·PRD PDF·변경 기록 작성 보조\nChatGPT: 기획·초안 (범위: 팀 확인 필요)\n\n모든 결과는 팀이 원자료·실행 화면과 대조', headSize: 19, bodySize: 14 });
-    T(s, '서비스: 광고성 리뷰 판정 흐름', { x: 4.85, y: 2.3, w: 8, h: 0.4, fontSize: 18, bold: true, color: K.navy });
-    [['리뷰 등록', K.sky], ['키워드 판정', K.cream], ['운영자 대기열', K.sky], ['운영자가 결정', K.sky]].forEach(([t, c], i) => {
-      const x = 4.85 + i * 2.03;
-      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 2.85, w: 1.7, h: 0.75, rectRadius: 0.12, fill: { color: c }, shadow: shadow() });
-      T(s, t, { x, y: 2.85, w: 1.7, h: 0.75, fontSize: 15, bold: true, color: K.navy, align: 'center', valign: 'middle' });
-      if (i < 3) T(s, '→', { x: x + 1.7, y: 2.85, w: 0.33, h: 0.75, fontSize: 18, bold: true, color: K.blue, align: 'center', valign: 'middle' });
-    });
-    card(s, 4.85, 3.85, 3.9, 2.35, { tag: '판정 결과는 운영자만', head: '사용자에게 숨김', body: '의심 여부·이유는 운영자만 봐요. 오판이 낙인이 되지 않게 사람이 최종 결정해요.', fill: K.white, headSize: 17, bodySize: 14 });
-    card(s, 8.93, 3.85, 3.9, 2.35, { tag: '구현 (앱 v2.1~)', head: '키워드 1차 판정 (서버 규칙)', body: '협찬·할인 쿠폰 같은 광고 표현이 있으면 운영자 대기열에 올려요. 정확도는 아직 측정하지 않았어요.', fill: K.cream, headSize: 17, bodySize: 14 });
+    const s = slide({ section: 'AI 활용', kicker: '05  AI 활용', title: 'AI는 조사·개발·문서 작성에 썼습니다', sub: '단계마다 어떤 AI를 어디에 썼고, 결과를 어떻게 확인했는지 정리했습니다.', source: '팀 노션 5주차 실습2·3(딥리서치 프롬프트·결과)·실습4(후보 비교표) / CLAUDE.md / 앱 약관·정책 문서', foot: '4~13주차 · 팀 노션 5주차 / CLAUDE.md' });
+    [['4~7주차 · 기획', 'ChatGPT 딥리서치', '아이디어 3개의 근거 조사', '근거가 없는 수치는 [확인 필요]로 표시하고 후보 비교표에 반영'],
+     ['10~13주차 · 개발', 'Claude Code', '코드·PRD·변경 기록 작성 보조', '팀이 실행 화면과 원자료로 대조한 뒤 반영'],
+     ['13주차 · 문서', '약관·안내 문구', '처리방침·이용약관 초안 작성', '실제 기능과 하나씩 비교']]
+      .forEach(([tag, head, use, check], i) => {
+        const x = M + i * 4.17;
+        card(s, x, 2.3, 3.95, 3.15, { tag, head, body: use, headSize: 21, bodySize: 15 });
+        s.addShape(pres.shapes.RECTANGLE, { x: x + 0.28, y: 4.05, w: 3.39, h: 0.02, fill: { color: K.line } });
+        T(s, '확인', { x: x + 0.28, y: 4.15, w: 3.39, h: 0.3, fontSize: 12, bold: true, color: K.blue });
+        T(s, check, { x: x + 0.28, y: 4.45, w: 3.39, h: 0.85, fontSize: 14, color: K.ink, lineSpacingMultiple: 1.15 });
+      });
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M, y: 5.65, w: W - 2 * M, h: 0.55, rectRadius: 0.12, fill: { color: K.sky } });
+    T(s, '원칙: AI 결과는 그대로 쓰지 않고, 팀이 확인한 뒤에만 반영했습니다.', { x: M + 0.3, y: 5.65, w: W - 2 * M - 0.6, h: 0.55, fontSize: 16, bold: true, color: K.navy, valign: 'middle' });
   }
 
   // ---------- 보완·고도화 ----------
