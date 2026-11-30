@@ -153,7 +153,7 @@ const pill = (s, text, x, y, w, fill, color = K.navy, size = 12) => {
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M, y: 2.35, w: 4.0, h: 3.85, rectRadius: 0.3, fill: { color: 'E1F0FC' }, line: { color: K.line }, shadow: shadow() });
     T(s, '22,011건', { x: M + 0.3, y: 2.6, w: 3.5, h: 0.9, fontSize: 44, bold: true, color: K.blue, valign: 'middle' });
     T(s, '2024년 SNS 뒷광고 의심 글', { x: M + 0.3, y: 3.55, w: 3.5, h: 0.45, fontSize: 19, bold: true, color: K.navy });
-    T(s, '2025년 3월 발표 외부 조사\n전체 점검 분모: 팀 확인 필요', { x: M + 0.3, y: 4.5, w: 3.5, h: 0.9, fontSize: 15, color: K.gray, lineSpacingMultiple: 1.2 });
+    T(s, '2025년 3월 발표 외부 조사', { x: M + 0.3, y: 4.5, w: 3.5, h: 0.9, fontSize: 15, color: K.gray, lineSpacingMultiple: 1.2 });
     card(s, 4.75, 2.35, 3.95, 3.85, { head: '후기 신뢰 문제', body: '광고 여부가 드러나지 않으면 실제 방문 정보를 판단하기 어렵다고 보았습니다.', fill: K.white, bodySize: 18, headSize: 24 });
     card(s, 8.88, 2.35, 3.95, 3.85, { head: '위치 기록 문제', body: '가게가 아닌 벤치·산책길도 기록하고 공유할 수 있는 방식에 주목했습니다. (미검증 가설)', fill: K.white, bodySize: 18, headSize: 24 });
   }
@@ -242,18 +242,6 @@ const pill = (s, text, x, y, w, fill, color = K.navy, size = 12) => {
     });
   }
 
-  {
-    const s = slide({ section: '구현', kicker: '04  구현', title: '광고성 리뷰는 키워드로 먼저 골라냅니다', sub: '광고 표현이 든 리뷰를 서버가 운영자 대기열에 올리고, 최종 판단은 운영자가 합니다.', source: 'PRD v0.8 §3-5 구현 현황 · CHANGELOG v2.1 키워드 1차 판정 · 제품 규칙: 판정 결과는 운영자만 봄', foot: '11~13주차 · PRD v0.8 §3-5 / CHANGELOG v2.1' });
-    const fw = (W - 2 * M - 3 * 0.45) / 4;
-    [['리뷰 등록', K.sky], ['키워드 판정', K.cream], ['운영자 대기열', K.sky], ['운영자가 결정', K.sky]].forEach(([t, c], i) => {
-      const x = M + i * (fw + 0.45);
-      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 2.3, w: fw, h: 0.8, rectRadius: 0.15, fill: { color: c }, shadow: shadow() });
-      T(s, t, { x, y: 2.3, w: fw, h: 0.8, fontSize: 18, bold: true, color: K.navy, align: 'center', valign: 'middle' });
-      if (i < 3) T(s, '→', { x: x + fw, y: 2.3, w: 0.45, h: 0.8, fontSize: 20, bold: true, color: K.blue, align: 'center', valign: 'middle' });
-    });
-    card(s, M, 3.4, 6.06, 2.8, { tag: '구현 (앱 v2.1~)', head: '키워드 1차 판정 (서버 규칙)', body: '협찬·할인 쿠폰 같은 광고 표현이 있으면 운영자 대기열에 올려요.\n판정 정확도는 아직 측정하지 않았어요.', fill: K.cream, headSize: 20, bodySize: 15 });
-    card(s, M + 6.27, 3.4, 6.06, 2.8, { tag: '판정 결과는 운영자만', head: '사용자에게는 숨김', body: '의심 여부와 이유는 운영자만 봐요.\n잘못된 판정이 낙인이 되지 않게 사람이 최종 결정해요.', fill: K.white, headSize: 20, bodySize: 15 });
-  }
   // ---------- AI 활용 ----------
   pres.addSection({ title: 'AI 활용' });
   {
@@ -293,57 +281,33 @@ const pill = (s, text, x, y, w, fill, color = K.navy, size = 12) => {
       .forEach((t, i) => pill(s, t, M + i * 3.13, 5.75, 2.9, i === 3 ? K.cream : K.sky, K.navy, 14));
   }
   {
-    const s = slide({ section: '보완·고도화', kicker: '06  보완·고도화', title: '기획부터 관리자 기능까지 8단계 버전 흐름', sub: '위는 앱 버전, 아래는 같은 시점에 맞춘 PRD·와이어프레임입니다.', source: 'CHANGELOG.md 버전 표 (v0.1 2026.09.15 ~ v2.7 2026.11.27) · PRD README · 와이어프레임 README', foot: '4~13주차 · CHANGELOG.md v0.1~v2.7' });
-    const nodes = [
-      ['09.15~11.03', 'v0.1~v0.2', '기획·첫\n프로토타입', ['PRD v0.1', 'WF v0.1~0.2']],
-      ['11.10', 'v0.3', 'React\n이식', ['PRD v0.2', 'WF v0.3']],
-      ['11.15~11.19', 'v0.4~v0.7', 'Supabase\n베타', ['PRD v0.3']],
-      ['11.23', 'v0.8', 'Vercel\n배포', ['PRD v0.4']],
-      ['11.24', 'v0.9~v1.6', '모바일\n화면 개선', ['PRD v0.5', 'WF v0.4']],
-      ['11.24', 'v1.8~v2.0', '핀 신고\n운영자 삭제', ['PRD v0.6', 'WF v0.5']],
-      ['11.24', 'v2.1~v2.6', '알림·이의 제기\n휴지통', ['PRD v0.7', 'WF v0.6']],
-      ['11.27', 'v2.7', '가입\n간소화', ['PRD v0.8']],
-    ];
-    const y0 = 4.05, x0 = 1.05, step = 1.6;
-    s.addShape(pres.shapes.LINE, { x: x0 - 0.3, y: y0, w: step * 7 + 0.6, h: 0, line: { color: K.blue, width: 3 } });
-    nodes.forEach(([d, v, l, docs], i) => {
-      const cx = x0 + i * step, last = i === nodes.length - 1;
-      T(s, d, { x: cx - 0.78, y: 2.3, w: 1.56, h: 0.3, fontSize: 11, color: K.gray, align: 'center' });
-      T(s, v, { x: cx - 0.78, y: 2.6, w: 1.56, h: 0.38, fontSize: 15, bold: true, color: K.blue, align: 'center' });
-      T(s, l, { x: cx - 0.78, y: 3.0, w: 1.56, h: 0.75, fontSize: 13, bold: true, color: K.navy, align: 'center', lineSpacingMultiple: 1.1 });
-      s.addShape(pres.shapes.OVAL, { x: cx - 0.14, y: y0 - 0.14, w: 0.28, h: 0.28, fill: { color: last ? K.yellow : K.white }, line: { color: K.blue, width: 2.5 } });
-      docs.forEach((t, j) => pill(s, t, cx - 0.72, y0 + 0.4 + j * 0.42, 1.44, t.startsWith('PRD') ? K.cream : t.startsWith('WF') ? K.ice : K.sky, K.navy, 11));
-    });
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M, y: 5.4, w: W - 2 * M, h: 0.6, rectRadius: 0.12, fill: { color: K.ice } });
-    T(s, [{ text: '배포(v0.8) 이후 v0.9 → v2.6', options: { bold: true, color: K.navy } }, { text: '  제보와 요청을 작은 단계로 나눠 반영하고, 단계마다 PRD·와이어프레임을 맞췄습니다.' }],
-      { x: M + 0.3, y: 5.4, w: W - 2 * M - 0.6, h: 0.6, fontSize: 14, valign: 'middle' });
-    T(s, 'WF = 와이어프레임 · D27 = 결정 기록 번호', { x: 8.3, y: 6.06, w: 4.53, h: 0.3, fontSize: 11, color: K.gray, align: 'right' });
-  }
-  {
-    const s = slide({ section: '보완·고도화', kicker: '06  보완·고도화', title: '단계별로 바꾼 내용과 이유', sub: '앱 버전을 묶은 단계마다 주요 변경과 이유, 함께 고친 문서를 정리했습니다.', source: 'CHANGELOG.md 각 버전의 "변경 내역(변경 | 이유)" 표 요약', foot: '4~13주차 · CHANGELOG.md / DECISIONS.md' });
-    const head = ['단계', '앱 버전', '주요 변경', '이유', '문서'].map(t => ({ text: t, options: { bold: true, fill: { color: K.sky }, color: K.navy } }));
+    const s = slide({ section: '보완·고도화', kicker: '06  보완·고도화', title: '8단계 버전 흐름과 바꾼 이유', sub: '앱 버전마다 바꾼 내용과 이유, 같은 시점의 PRD·와이어프레임(WF) 버전을 함께 정리했습니다.', source: 'CHANGELOG.md 버전 표·변경 내역(변경 | 이유) · PRD README · 와이어프레임 README', foot: '4~13주차 · CHANGELOG.md v0.1~v2.7 / DECISIONS.md' });
+    const head = ['날짜', '앱 버전', '주요 변경', '이유', '문서'].map(t => ({ text: t, options: { bold: true, fill: { color: K.sky }, color: K.navy } }));
     const rows = [
-      ['기획', 'v0.1~v0.3', 'PRD·와이어프레임, HTML 프로토타입, React 이식', '화면과 범위를 먼저 확정', 'PRD v0.1~0.2'],
-      ['베타', 'v0.4~v0.7', 'Supabase 회원·핀·리뷰, 브이월드 지도, 카테고리', '실제 데이터로 동작', 'PRD v0.3'],
-      ['배포', 'v0.8', 'Vercel 배포, 비밀값 파일 분리', '휴대폰에서 바로 사용', 'PRD v0.4'],
-      ['모바일 개선', 'v0.9~v1.6', '입력창 16px, 칩 3개, 시트 닫기, 좁은 화면', '실제 휴대폰 사용 제보', 'PRD v0.5'],
-      ['신고 확장', 'v1.8~v2.0', '핀 신고, 운영자 핀·리뷰 삭제', '부적절한 핀 처리 필요', 'PRD v0.6'],
-      ['신고 처리 흐름', 'v2.1~v2.6', '처리 알림·이의 제기·휴지통·키워드 판정', '처리 결과 안내와 복구', 'PRD v0.7'],
-      ['가입 간소화', 'v2.7', '이메일 인증 단계 제거', '인증 메일이 시간당 2통뿐', 'PRD v0.8'],
-    ].map((r, i) => r.map(t => ({ text: t, options: { fill: { color: i % 2 ? K.white : K.ice } } })));
-    s.addTable([head, ...rows], { x: M, y: 2.3, w: W - 2 * M, colW: [1.65, 1.5, 4.68, 2.9, 1.6], rowH: 0.48, fontFace: FONT, fontSize: 14, color: K.ink, valign: 'middle', margin: [0, 0.15, 0, 0.15], border: { type: 'solid', pt: 1, color: K.white } });
+      ['09.15~11.03', 'v0.1~v0.2', 'PRD·와이어프레임, HTML 프로토타입', '화면과 범위를 먼저 확정', 'PRD v0.1 · WF v0.1~0.2'],
+      ['11.10', 'v0.3', 'React 이식, 탭·피드·지역 선택', '중간 발표 피드백 반영', 'PRD v0.2 · WF v0.3'],
+      ['11.15~11.19', 'v0.4~v0.7', 'Supabase 회원·핀·리뷰, 브이월드 지도', '실제 데이터로 동작', 'PRD v0.3'],
+      ['11.23', 'v0.8', 'Vercel 배포, 비밀값 파일 분리', '휴대폰에서 바로 사용', 'PRD v0.4'],
+      ['11.24', 'v0.9~v1.6', '입력창 16px, 칩 3개, 시트 닫기, 좁은 화면', '실제 휴대폰 사용 제보', 'PRD v0.5 · WF v0.4'],
+      ['11.24', 'v1.8~v2.0', '핀 신고, 운영자 핀·리뷰 삭제', '부적절한 핀 처리 필요', 'PRD v0.6 · WF v0.5'],
+      ['11.24', 'v2.1~v2.6', '처리 알림·이의 제기·휴지통·키워드 판정', '처리 결과 안내와 복구', 'PRD v0.7 · WF v0.6'],
+      ['11.27', 'v2.7', '이메일 인증 단계 제거', '인증 메일이 시간당 2통뿐', 'PRD v0.8'],
+    ].map((r, i) => r.map((t, j) => ({ text: t, options: { fill: { color: i % 2 ? K.white : K.ice }, bold: j === 1, color: j === 1 ? K.blue : K.ink } })));
+    s.addTable([head, ...rows], { x: M, y: 2.25, w: W - 2 * M, colW: [1.5, 1.35, 4.2, 2.83, 2.45], rowH: 0.44, fontFace: FONT, fontSize: 12, color: K.ink, valign: 'middle', margin: [0, 0.12, 0, 0.12], border: { type: 'solid', pt: 1, color: K.white } });
   }
   {
-    const s = slide({ section: '보완·고도화', kicker: '06  보완·고도화', title: '마지막으로 신고 처리 기능을 완성했습니다', sub: '신고 → 운영자 처리 → 작성자 알림 → 이의 제기 → 되살리기까지 연결했습니다.', source: 'PRD v0.6 §0: pin_reports, 운영자 삭제 / PRD v0.7 §0: notices·appeals·trash, 키워드 1차 판정 (앱 v1.8~v2.5)', foot: '13주차 · PRD v0.6~v0.7 §0 / §3-5' });
-    ['신고', '운영자 처리', '작성자 알림', '이의 제기', '되살리기'].forEach((t, i) => {
+    const s = slide({ section: '보완·고도화', kicker: '06  보완·고도화', title: '마지막으로 광고 판정과 신고 처리를 완성했습니다', sub: '광고 의심 리뷰와 신고된 핀·리뷰를 운영자가 한곳에서 처리하고, 결과를 작성자에게 알립니다.', source: 'PRD v0.6 §0: pin_reports, 운영자 삭제 / PRD v0.7 §0: notices·appeals·trash, 키워드 1차 판정 / 제품 규칙: 판정 결과는 운영자만 봄', foot: '11~13주차 · PRD v0.6~v0.8 / CHANGELOG v1.8~v2.5' });
+    [['신고·키워드 판정', K.sky], ['운영자 처리', K.sky], ['작성자 알림', K.sky], ['이의 제기', K.sky], ['되살리기', K.cream]].forEach(([t, c], i) => {
       const x = M + i * 2.5;
-      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 2.3, w: 2.1, h: 0.8, rectRadius: 0.15, fill: { color: i === 4 ? K.cream : K.sky }, shadow: shadow() });
-      T(s, t, { x, y: 2.3, w: 2.1, h: 0.8, fontSize: 19, bold: true, color: K.navy, align: 'center', valign: 'middle' });
+      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 2.3, w: 2.1, h: 0.8, rectRadius: 0.15, fill: { color: c }, shadow: shadow() });
+      T(s, t, { x, y: 2.3, w: 2.1, h: 0.8, fontSize: 16, bold: true, color: K.navy, align: 'center', valign: 'middle' });
       if (i < 4) T(s, '→', { x: x + 2.1, y: 2.3, w: 0.4, h: 0.8, fontSize: 20, bold: true, color: K.blue, align: 'center', valign: 'middle' });
     });
-    card(s, M, 3.45, 3.95, 2.75, { tag: 'v1.8 · PRD v0.6', head: '핀 신고', body: '다른 사람의 핀도 신고하고, 운영자가 핀·리뷰를 삭제합니다.', headSize: 20, bodySize: 15 });
-    card(s, M + 4.17, 3.45, 3.95, 2.75, { tag: 'v2.1 · PRD v0.7', head: '알림·이의 제기', body: '처리 결과를 작성자에게 알리고, 작성자는 이의를 제기할 수 있습니다.', fill: K.white, headSize: 20, bodySize: 15 });
-    card(s, M + 8.34, 3.45, 3.95, 2.75, { tag: 'v2.1 · PRD v0.7', head: '휴지통 7일·신고 번호', body: '삭제는 7일 동안 되살릴 수 있고, 신고 번호(R-12, P-3)로 찾습니다.', fill: K.white, headSize: 20, bodySize: 15 });
+    [['v1.8 · PRD v0.6', '핀 신고', '남의 핀도 신고할 수 있고 운영자가 핀·리뷰를 삭제해요.', K.ice],
+     ['v2.1 · PRD v0.7', '키워드 1차 판정', '광고 표현이 든 리뷰를 운영자 대기열에 올려요. 결과는 운영자만 봐요.', K.cream],
+     ['v2.1 · PRD v0.7', '알림·이의 제기', '처리 결과를 작성자에게 알리고, 작성자는 이의를 제기해요.', K.white],
+     ['v2.1 · PRD v0.7', '휴지통·신고 번호', '지운 것은 7일 동안 되살릴 수 있고, 신고 번호로 찾아요.', K.white]]
+      .forEach(([tag, head, body, fill], i) => card(s, M + i * 3.13, 3.45, 2.94, 2.75, { tag, head, body, fill, headSize: 18, bodySize: 14 }));
   }
 
   // ---------- 검증·개선 ----------
