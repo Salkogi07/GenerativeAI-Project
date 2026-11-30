@@ -2,3 +2,7 @@
 .env.local
 # Vercel CLI 연결 정보
 .vercel
+
+# 발표 자료 빌드 도구
+docs/presentation/source/node_modules/
+docs/presentation/source/build/
